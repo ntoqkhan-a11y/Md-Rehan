@@ -1,0 +1,47 @@
+<script>
+const text = "From the very first day, you became someone special to me. Every smile of yours makes my day brighter. Will you stay with me forever? ❤️";
+const typing = document.querySelector(".typing");
+let i = 0;
+
+function typeText() {
+  if (i < text.length) {
+    typing.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 50);
+  }
+}
+typeText();
+
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const popup = document.getElementById("popup");
+
+yes.onclick = () => {
+  popup.classList.add("show");
+};
+
+no.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+
+  no.style.position = "fixed";
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+});
+
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 8000);
+}
+
+setInterval(heart, 250);
+</script>
+
+</body>
+</html>
